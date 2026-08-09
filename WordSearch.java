@@ -12,15 +12,13 @@ For a more advanced word searcher, create a program that returns the number of t
   string “I’m the new newt,” the program should return a value of 2.
 */
    String sentence = "I’m the new newt";
-   int occurrence=0;
    String word = "new";
    Matcher matcher = Pattern.compile(Pattern.quote(word)).matcher(sentence);
-   boolean wordExists = false;
+  long occurrence = matcher.results().count(); // .count returns long
 
-while(matcher.find()){
-    wordExists = true;
-    occurrence++;
-}
-       System.out.println(word + " exist in the sentence and it occurrs "+  occurrence + " times");
+        if (occurrence > 0) {
+            System.out.println(word + " exists in the sentence and it occurs " + occurrence + " times");
+        }
+    
     }
 }
