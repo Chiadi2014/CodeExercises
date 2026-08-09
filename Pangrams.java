@@ -43,18 +43,14 @@ TV quiz Ph.D., bags few lynx.”
     boolean[] lettersSeen = new boolean[26];
     int uniqueCount = 0;   
     String cleanInput = word.toLowerCase();
-
-    for (int i = 0; i < cleanInput.length(); i++) {
-        char ch = cleanInput.charAt(i);
-        
+for (int i = 0; i < cleanInput.length(); i++) {
+        char ch = cleanInput.charAt(i);  
         if (ch >= 'a' && ch <= 'z') {
-            int index = ch - 'a'; // Maps 'a'->0, 'b'->1, ..., 'z'->25
-            
+            int index = ch - 'a'; // Maps 'a'->0, 'b'->1, ..., 'z'->25         
             // CRITICAL: If we've seen this letter before, it's not a perfect anagram
             if (lettersSeen[index]) {
                 return false; 
-            }
-            
+            }         
             lettersSeen[index] = true;
             uniqueCount++;
         }
